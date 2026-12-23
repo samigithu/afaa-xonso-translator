@@ -1,6 +1,8 @@
 import os
 import gradio as gr
 import torch
+import os
+import uvicorn
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
 # Load from Hugging Face Hub (set HF_MODEL_ID in Render Environment Variables or edit below)
@@ -81,5 +83,5 @@ with gr.Blocks(title="Afaa Xonso Translator") as demo:
 
 if __name__ == "__main__":
     # Render injects the PORT environment variable automatically
-    port = int(os.environ.get("PORT", 7860))
-    demo.launch(server_name="0.0.0.0", server_port=port)
+    port = int(os.environ.get("PORT", 10000))
+    uvicorn.run("app:app", host="0.0.0.0", port=port)
