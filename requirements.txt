@@ -1,5 +1,5 @@
 --extra-index-url https://pytorch.org
-torch==2.16.0+cpu
+torch
 transformers
 gradio
 huggingface-hub
